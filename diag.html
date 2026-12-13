@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تست اتصال</title>
+<style>body{font-family:Tahoma,sans-serif;margin:0;padding:14px;line-height:1.8;background:#fff;color:#111}button{font:inherit;padding:12px 18px;margin:6px 0;width:100%;border:0;border-radius:10px;background:#0d3b8c;color:#fff}pre{white-space:pre-wrap;word-break:break-all;background:#f3f3f3;padding:10px;border-radius:8px;direction:ltr;text-align:left;font-size:12px}</style></head><body>
+<h3>تست اتصال و مرورگر</h3><p>روی گوشی مشکل‌دار «شروع تست» را بزنید، چند ثانیه صبر کنید و بعد «کپی گزارش» را بزنید و برای پشتیبانی بفرستید.</p>
+<button id="go">شروع تست</button><button id="cp" style="background:#555">کپی گزارش</button><pre id="o">—</pre>
+<script>
+var API="https://script.google.com/macros/s/AKfycbzU-m8IzA_DogTLNmfLludmuCVGkJ9WVn__UIb7XkgXjD4ECFK58VxuoQBrTRNgCFHO/exec",FILES=["index.html","assets/sahel-400.b3eb9d0b.woff2","assets/sahel-700.8589e115.woff2","assets/sahel-black.bfe178cd.woff","assets/logo.90346815.webp"],out=[];
+function log(t){out.push(t);document.getElementById("o").textContent=out.join("\n")}
+function feat(){var f=[];function y(n,v){f.push(n+": "+(v?"yes":"NO"))}
+y("fetch",!!window.fetch);y("Promise",!!window.Promise);try{new Function("return async function(){}");y("async/await",1)}catch(e){y("async/await",0)}
+try{y("css-vars",window.CSS&&CSS.supports&&CSS.supports("--a","0"))}catch(e){y("css-vars",0)}
+try{y("css-min()",window.CSS&&CSS.supports&&CSS.supports("height","min(1px,2px)"))}catch(e){y("css-min()",0)}
+try{var c=document.createElement("canvas");y("webp",c.toDataURL("image/webp").indexOf("image/webp")==5)}catch(e){y("webp",0)}
+try{localStorage.setItem("t","1");localStorage.removeItem("t");y("localStorage",1)}catch(e){y("localStorage",0)}
+y("FontFace/woff2",!!window.FontFace);return f.join(" | ")}
+function get(url,cb){var t0=Date.now(),x=new XMLHttpRequest(),last=0,done=0;x.open("GET",url+(url.indexOf("?")<0?"?":"&")+"t="+t0,true);x.timeout=30000;
+x.onprogress=function(e){last=e.loaded};
+function fin(s){if(done)return;done=1;cb(s+" | "+(Date.now()-t0)+"ms")}
+x.onload=function(){fin("HTTP "+x.status+" | "+(last||(x.responseText||"").length)+" bytes")};
+x.onerror=function(){fin("ERROR after "+last+" bytes")};x.ontimeout=function(){fin("TIMEOUT after "+last+" bytes")};x.send()}
+document.getElementById("go").onclick=function(){out=[];log("UA: "+navigator.userAgent);log("Online: "+navigator.onLine+" | Connection: "+((navigator.connection&&navigator.connection.effectiveType)||"?"));log(feat());log("");
+var i=0;function next(){if(i>=FILES.length){get(API+"?action=cfg",function(s){log("EXEC (/exec): "+s);log("--- پایان ---")});return}var f=FILES[i++];get(f,function(s){log((f=="index.html"?"دانلود کامل index.html":f)+": "+s);next()})}next()};
+document.getElementById("cp").onclick=function(){var t=document.getElementById("o").textContent;try{navigator.clipboard.writeText(t)}catch(e){var r=document.createRange();r.selectNode(document.getElementById("o"));var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy")}}
+</script></body></html>
